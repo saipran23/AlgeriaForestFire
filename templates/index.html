@@ -1,1 +1,497 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FireWatch AI | FWI Guide</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#154b37,transparent 40%),radial-gradient(ellipse at 100% 90%,#123e30,transparent 40%),#0a1e19;color:#e7f5ee;font:16px/1.65 system-ui,sans-serif}nav{position:sticky;top:0;background:#0b211ceF;border-bottom:1px solid #29463b;display:flex;align-items:center;justify-content:space-between;padding:14px max(5%,calc((100% - 1200px)/2));z-index:2}nav a{text-decoration:none;color:inherit;font-weight:800;font-size:22px}em{font-style:normal;color:#42d77c}.btn{display:inline-block;background:linear-gradient(100deg,#48dc80,#16a34a);color:#08251a;padding:10px 24px;border-radius:9px;text-decoration:none;font-weight:750;font-size:15px}main{max-width:1000px;margin:auto;padding:40px 22px}header{text-align:center;padding:15px 0 30px}h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:20px 0}small{color:#54df8b;letter-spacing:2px;border:1px solid #286346;border-radius:30px;padding:6px 14px}p{color:#acc8bb;margin:12px 0}strong{color:#e7f5ee}section{background:#102b24;border:1px solid #2c4b40;border-radius:18px;padding:26px;margin:22px 0}h2{margin-top:0;font-size:23px}details{background:#0b201b;border:1px solid #29463b;border-radius:10px;padding:14px 18px;margin:10px 0}summary{cursor:pointer;font-weight:650;color:#d8eee2}aside{border-left:3px solid #42d77c;padding:8px 16px;background:#14392b;border-radius:5px}footer{text-align:center;padding:30px;color:#8cae9e;font-size:13px}</style></head><body><nav><a href="/">🔥 FireWatch <em>AI</em></a><a class="btn" href="/predict">Predict →</a></nav><main><header><small>AI-POWERED PREDICTION</small><h1>Algeria Forest Fire <em>Prediction System</em></h1><p>Understanding the Fire Weather Index (FWI)</p><a class="btn" href="/predict">Start Prediction →</a></header><p>Welcome to the Algeria Forest Fire Prediction System.</p><p>This application is based on the <strong>Algeria Forest Fire Dataset</strong> and Machine Learning techniques.</p><p>The primary objective of this project is to understand the relationship between meteorological conditions, forest fuel moisture indicators and fire behaviour.</p><p>The project uses regression techniques to estimate the <strong>Fire Weather Index (FWI)</strong> from environmental parameters.</p><section><h2>1. What is Fire Weather Index (FWI)?</h2><p>The <strong>Fire Weather Index (FWI)</strong> is a numerical indicator developed as part of the Canadian Forest Fire Weather Index System.</p><p>It is used to estimate the potential intensity of forest fires based on weather conditions and the moisture content of different forest fuel layers.</p><p>FWI combines information from several components that represent the moisture condition of forest fuels and the potential spread and intensity of a fire.</p><p>A higher FWI generally indicates greater potential for intense fire behaviour under the observed conditions.</p><p>FWI is not a direct measurement of fire probability. It indicates potential fire behaviour under given environmental conditions.</p><aside><p><strong>Objective of this project:</strong> Use historical forest fire and weather observations from Algeria to train a regression model that estimates the Fire Weather Index.</p></aside></section><section><h2>2. About the Algeria Forest Fire Dataset</h2><p>The Algeria Forest Fire Dataset contains meteorological observations and Fire Weather Index System measurements collected from two regions of Algeria:</p><p>- Bejaia Region<br>- Sidi-Bel Abbes Region</p><p>The dataset includes weather measurements, fuel moisture codes, fire behaviour indicators, fire classification and geographical region information.</p><p>These observations can be used to study the relationship between environmental conditions and forest fire behaviour.</p><p><strong>Machine Learning problem:</strong> Regression</p><p><strong>Target variable:</strong> FWI (Fire Weather Index)</p></section><section><h2>3. Detailed Explanation of Input Parameters</h2><p>The following parameters are used as independent variables (features) in the dataset. Each parameter represents a different environmental condition or fire-related indicator.</p><details><summary>3.1 Temperature (°C)</summary><p><strong>Full Name:</strong> Atmospheric Temperature</p><p>    <strong>Unit:</strong> Degrees Celsius (°C)</p><p>    <strong>Description:</strong></p><p>    Temperature measures the degree of hotness or coldness of the surrounding atmosphere.</p><p>    It is an important meteorological factor affecting forest fire behaviour.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher temperatures can increase the drying of<br>vegetation and forest fuels.<br>- Dry vegetation can become easier to ignite.<br>- Temperature influences the moisture conditions<br>represented by forest fuel moisture indicators.</p><p>    <strong>Example:</strong> A temperature of 35°C indicates warmer atmospheric conditions than a temperature of 20°C.</p></details><details><summary>3.2 Relative Humidity (RH)</summary><p><strong>Full Name:</strong> Relative Humidity</p><p>    <strong>Unit:</strong> Percentage (%)</p><p>    <strong>Description:</strong></p><p>    Relative Humidity represents the amount of water vapour present in the air compared with the maximum amount the air can hold at the same temperature.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - High relative humidity generally helps maintain<br>moisture in vegetation.<br>- Low relative humidity encourages drying of<br>forest fuels.<br>- Dry fuels are generally more susceptible to ignition.</p><p>    <strong>Example:</strong> RH of 30% represents drier atmospheric conditions than RH of 80%.</p></details><details><summary>3.3 Wind Speed (Ws)</summary><p><strong>Full Name:</strong> Wind Speed</p><p>    <strong>Unit:</strong> Kilometres per hour (km/h)</p><p>    <strong>Description:</strong></p><p>    Wind speed measures how quickly air moves through the atmosphere.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Wind supplies oxygen to a fire.<br>- Wind can increase the rate of fire spread.<br>- Wind can carry burning embers to nearby vegetation.<br>- Strong winds can make fire behaviour more difficult<br>to control.</p><p>    <strong>Example:</strong> Wind speed of 25 km/h represents stronger wind conditions than 5 km/h.</p></details><details><summary>3.4 Rainfall (Rain)</summary><p><strong>Full Name:</strong> Rainfall</p><p>    <strong>Unit:</strong> Millimetres (mm)</p><p>    <strong>Description:</strong></p><p>    Rainfall represents the amount of precipitation received over a particular period.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Rain increases moisture in vegetation and forest fuels.<br>- Moist forest fuels are generally harder to ignite.<br>- Extended dry periods can increase fuel dryness.</p><p>    <strong>Example:</strong> Rainfall of 0 mm indicates no recorded rainfall for the observation period.</p></details><details><summary>3.5 Fine Fuel Moisture Code (FFMC)</summary><p><strong>Full Name:</strong> Fine Fuel Moisture Code</p><p>    <strong>Unit:</strong> Dimensionless index</p><p>    <strong>Description:</strong></p><p>    FFMC represents the moisture content of litter and other fine fuels in the forest layer.</p><p>    These fuels include:</p><p>    - Dry leaves<br>- Small twigs<br>- Fine dead vegetation</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher FFMC generally indicates drier fine fuels.<br>- Dry fine fuels ignite more easily.<br>- FFMC is associated with the ease of ignition<br>and initial fire spread.</p><p>    <strong>Interpretation:</strong> Higher FFMC values generally indicate more favourable conditions for ignition.</p></details><details><summary>3.6 Duff Moisture Code (DMC)</summary><p><strong>Full Name:</strong> Duff Moisture Code</p><p>    <strong>Unit:</strong> Dimensionless index</p><p>    <strong>Description:</strong></p><p>    DMC represents the average moisture content of loosely compacted organic material beneath the forest surface.</p><p>    This layer includes partially decomposed organic material and duff.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher DMC indicates drier organic material.<br>- Dry duff can contribute to sustained combustion.<br>- DMC represents medium-term drying conditions<br>in forest fuels.</p><p>    <strong>Interpretation:</strong> Higher DMC values generally indicate drier conditions in the duff layer.</p></details><details><summary>3.7 Drought Code (DC)</summary><p><strong>Full Name:</strong> Drought Code</p><p>    <strong>Unit:</strong> Dimensionless index</p><p>    <strong>Description:</strong></p><p>    DC represents the moisture content of deep, compact organic layers in the forest.</p><p>    It provides an indication of long-term drying conditions.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher DC indicates drier deep organic layers.<br>- It is associated with prolonged drying.<br>- Dry deep organic material can support<br>persistent burning.</p><p>    <strong>Interpretation:</strong> Higher DC values generally indicate more severe long-term drying conditions.</p></details><details><summary>3.8 Initial Spread Index (ISI)</summary><p><strong>Full Name:</strong> Initial Spread Index</p><p>    <strong>Unit:</strong> Dimensionless index</p><p>    <strong>Description:</strong></p><p>    ISI represents the potential rate of fire spread based on wind speed and fine fuel moisture conditions.</p><p>    It combines information from wind and FFMC.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher wind speed can increase ISI.<br>- Drier fine fuels can increase ISI.<br>- Higher ISI generally indicates greater potential<br>for rapid fire spread.</p><p>    <strong>Interpretation:</strong> Higher ISI values indicate greater potential initial fire spread.</p></details><details><summary>3.9 Buildup Index (BUI)</summary><p><strong>Full Name:</strong> Buildup Index</p><p>    <strong>Unit:</strong> Dimensionless index</p><p>    <strong>Description:</strong></p><p>    BUI represents the amount of fuel available for combustion based on the moisture conditions represented by DMC and DC.</p><p>    <strong>Effect on Forest Fires:</strong></p><p>    - Higher BUI generally indicates drier deeper fuel layers.<br>- It represents the potential contribution of<br>accumulated forest fuels to fire intensity.<br>- It is used together with ISI in calculating FWI.</p><p>    <strong>Interpretation:</strong> Higher BUI values generally indicate greater potential fuel availability for combustion.</p></details><details><summary>3.10 Classes</summary><p><strong>Full Name:</strong> Fire Classification</p><p>    <strong>Description:</strong></p><p>    Classes represents the fire classification associated with the observations in the dataset.</p><p>    It is a categorical feature, rather than a physical meteorological measurement.</p><p>    In the original dataset, this feature distinguishes observations associated with fire and not-fire conditions.</p><p>    <strong>Machine Learning Usage:</strong></p><p>    The categorical values must be converted into numerical values before being used in a regression model.</p><p>    <strong>Important:</strong> The numerical encoding must match the encoding applied during model training.</p></details><details><summary>3.11 Region</summary><p><strong>Full Name:</strong> Geographical Region</p><p>    <strong>Description:</strong></p><p>    Region identifies the geographical location associated with the observation.</p><p>    The Algeria Forest Fire Dataset includes observations from two regions:</p><p>    - Bejaia<br>- Sidi-Bel Abbes</p><p>    <strong>Machine Learning Usage:</strong></p><p>    Region is a categorical variable and must be encoded numerically before model training.</p><p>    <strong>Important:</strong> Use the same region encoding during prediction as was used during training.</p></details></section><section><h2>4. How FWI Components Work Together</h2><p>The Fire Weather Index System uses different components to represent fuel moisture and potential fire behaviour.</p><p>The main relationships are:</p><p><strong>Fuel Moisture Codes:</strong></p><p>- FFMC – Fine fuel moisture.<br>- DMC – Medium-depth organic layer moisture.<br>- DC – Deep organic layer moisture.</p><p><strong>Fire Behaviour Indices:</strong></p><p>- ISI – Initial potential rate of fire spread.<br>- BUI – Available fuel buildup indicator.<br>- FWI – Overall potential fire intensity indicator.</p><p>The FWI calculation uses ISI and BUI. These components are derived through the Fire Weather Index System.</p><p>The Machine Learning model in this project learns the relationship between the selected dataset features and the target FWI from historical observations.</p></section><section><h2>5. Machine Learning Methodology</h2><p>This project uses a supervised Machine Learning approach.</p><p><strong>1. Data Collection</strong></p><p>The Algeria Forest Fire Dataset is used as the source of historical observations.</p><p><strong>2. Data Preprocessing</strong></p><p>Missing values, categorical variables and feature formats are handled before model training.</p><p><strong>3. Feature Selection</strong></p><p>Relevant environmental and fire-related features are selected as independent variables.</p><p><strong>4. Feature Scaling</strong></p><p>StandardScaler is used to standardize the numerical features according to the training data.</p><p><strong>5. Model Training</strong></p><p>Ridge Regression is trained using the processed features to learn the relationship between the input variables and FWI.</p><p><strong>6. Prediction</strong></p><p>The trained model generates a numerical estimate of FWI for new observations.</p></section><section><h2>6. Important Information for Users</h2><aside><p>- FWI is an indicator of potential fire behaviour,<br>not a direct probability of fire occurrence.<br>- Predictions depend on the quality of the training dataset.<br>- The model provides estimates and may not represent<br>actual local fire conditions.<br>- Historical relationships learned from Algeria data<br>may not generalize to other geographical regions.<br>- Machine Learning predictions should not replace<br>official fire danger assessments.</p></aside></section></main><footer>FireWatch AI · Machine Learning Based FWI Estimation<br>Python · Scikit-learn · Flask</footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FireWatch AI | FWI Guide</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 10% 0%, #154b37, transparent 40%),
+          radial-gradient(ellipse at 100% 90%, #123e30, transparent 40%),
+          #0a1e19;
+        color: #e7f5ee;
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        background: #0b211cef;
+        border-bottom: 1px solid #29463b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px max(5%, calc((100% - 1200px) / 2));
+        z-index: 2;
+      }
+      nav a {
+        text-decoration: none;
+        color: inherit;
+        font-weight: 800;
+        font-size: 22px;
+      }
+      em {
+        font-style: normal;
+        color: #42d77c;
+      }
+      .btn {
+        display: inline-block;
+        background: linear-gradient(100deg, #48dc80, #16a34a);
+        color: #08251a;
+        padding: 10px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 750;
+        font-size: 15px;
+      }
+      main {
+        max-width: 1000px;
+        margin: auto;
+        padding: 40px 22px;
+      }
+      header {
+        text-align: center;
+        padding: 15px 0 30px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.15;
+        margin: 20px 0;
+      }
+      small {
+        color: #54df8b;
+        letter-spacing: 2px;
+        border: 1px solid #286346;
+        border-radius: 30px;
+        padding: 6px 14px;
+      }
+      p {
+        color: #acc8bb;
+        margin: 12px 0;
+      }
+      strong {
+        color: #e7f5ee;
+      }
+      section {
+        background: #102b24;
+        border: 1px solid #2c4b40;
+        border-radius: 18px;
+        padding: 26px;
+        margin: 22px 0;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 23px;
+      }
+      details {
+        background: #0b201b;
+        border: 1px solid #29463b;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 10px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: #d8eee2;
+      }
+      aside {
+        border-left: 3px solid #42d77c;
+        padding: 8px 16px;
+        background: #14392b;
+        border-radius: 5px;
+      }
+      footer {
+        text-align: center;
+        padding: 30px;
+        color: #8cae9e;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">🔥 FireWatch <em>AI</em></a
+      ><a class="btn" href="/predict">Predict →</a>
+    </nav>
+    <main>
+      <header>
+        <small>AI-POWERED PREDICTION</small>
+        <h1>Algeria Forest Fire <em>Prediction System</em></h1>
+        <p>Understanding the Fire Weather Index (FWI)</p>
+        <a class="btn" href="/predict">Start Prediction →</a>
+      </header>
+      <p>Welcome to the Algeria Forest Fire Prediction System.</p>
+      <p>
+        This application is based on the
+        <strong>Algeria Forest Fire Dataset</strong> and Machine Learning
+        techniques.
+      </p>
+      <p>
+        The primary objective of this project is to understand the relationship
+        between meteorological conditions, forest fuel moisture indicators and
+        fire behaviour.
+      </p>
+      <p>
+        The project uses regression techniques to estimate the
+        <strong>Fire Weather Index (FWI)</strong> from environmental parameters.
+      </p>
+      <section>
+        <h2>1. What is Fire Weather Index (FWI)?</h2>
+        <p>
+          The <strong>Fire Weather Index (FWI)</strong> is a numerical indicator
+          developed as part of the Canadian Forest Fire Weather Index System.
+        </p>
+        <p>
+          It is used to estimate the potential intensity of forest fires based
+          on weather conditions and the moisture content of different forest
+          fuel layers.
+        </p>
+        <p>
+          FWI combines information from several components that represent the
+          moisture condition of forest fuels and the potential spread and
+          intensity of a fire.
+        </p>
+        <p>
+          A higher FWI generally indicates greater potential for intense fire
+          behaviour under the observed conditions.
+        </p>
+        <p>
+          FWI is not a direct measurement of fire probability. It indicates
+          potential fire behaviour under given environmental conditions.
+        </p>
+        <aside>
+          <p>
+            <strong>Objective of this project:</strong> Use historical forest
+            fire and weather observations from Algeria to train a regression
+            model that estimates the Fire Weather Index.
+          </p>
+        </aside>
+      </section>
+      <section>
+        <h2>2. About the Algeria Forest Fire Dataset</h2>
+        <p>
+          The Algeria Forest Fire Dataset contains meteorological observations
+          and Fire Weather Index System measurements collected from two regions
+          of Algeria:
+        </p>
+        <p>- Bejaia Region<br />- Sidi-Bel Abbes Region</p>
+        <p>
+          The dataset includes weather measurements, fuel moisture codes, fire
+          behaviour indicators, fire classification and geographical region
+          information.
+        </p>
+        <p>
+          These observations can be used to study the relationship between
+          environmental conditions and forest fire behaviour.
+        </p>
+        <p><strong>Machine Learning problem:</strong> Regression</p>
+        <p><strong>Target variable:</strong> FWI (Fire Weather Index)</p>
+      </section>
+      <section>
+        <h2>3. Detailed Explanation of Input Parameters</h2>
+        <p>
+          The following parameters are used as independent variables (features)
+          in the dataset. Each parameter represents a different environmental
+          condition or fire-related indicator.
+        </p>
+        <details>
+          <summary>3.1 Temperature (°C)</summary>
+          <p><strong>Full Name:</strong> Atmospheric Temperature</p>
+          <p><strong>Unit:</strong> Degrees Celsius (°C)</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Temperature measures the degree of hotness or coldness of the
+            surrounding atmosphere.
+          </p>
+          <p>
+            It is an important meteorological factor affecting forest fire
+            behaviour.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher temperatures can increase the drying of<br />vegetation and
+            forest fuels.<br />- Dry vegetation can become easier to ignite.<br />-
+            Temperature influences the moisture conditions<br />represented by
+            forest fuel moisture indicators.
+          </p>
+          <p>
+            <strong>Example:</strong> A temperature of 35°C indicates warmer
+            atmospheric conditions than a temperature of 20°C.
+          </p>
+        </details>
+        <details>
+          <summary>3.2 Relative Humidity (RH)</summary>
+          <p><strong>Full Name:</strong> Relative Humidity</p>
+          <p><strong>Unit:</strong> Percentage (%)</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Relative Humidity represents the amount of water vapour present in
+            the air compared with the maximum amount the air can hold at the
+            same temperature.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - High relative humidity generally helps maintain<br />moisture in
+            vegetation.<br />- Low relative humidity encourages drying of<br />forest
+            fuels.<br />- Dry fuels are generally more susceptible to ignition.
+          </p>
+          <p>
+            <strong>Example:</strong> RH of 30% represents drier atmospheric
+            conditions than RH of 80%.
+          </p>
+        </details>
+        <details>
+          <summary>3.3 Wind Speed (Ws)</summary>
+          <p><strong>Full Name:</strong> Wind Speed</p>
+          <p><strong>Unit:</strong> Kilometres per hour (km/h)</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Wind speed measures how quickly air moves through the atmosphere.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Wind supplies oxygen to a fire.<br />- Wind can increase the rate
+            of fire spread.<br />- Wind can carry burning embers to nearby
+            vegetation.<br />- Strong winds can make fire behaviour more
+            difficult<br />to control.
+          </p>
+          <p>
+            <strong>Example:</strong> Wind speed of 25 km/h represents stronger
+            wind conditions than 5 km/h.
+          </p>
+        </details>
+        <details>
+          <summary>3.4 Rainfall (Rain)</summary>
+          <p><strong>Full Name:</strong> Rainfall</p>
+          <p><strong>Unit:</strong> Millimetres (mm)</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Rainfall represents the amount of precipitation received over a
+            particular period.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Rain increases moisture in vegetation and forest fuels.<br />-
+            Moist forest fuels are generally harder to ignite.<br />- Extended
+            dry periods can increase fuel dryness.
+          </p>
+          <p>
+            <strong>Example:</strong> Rainfall of 0 mm indicates no recorded
+            rainfall for the observation period.
+          </p>
+        </details>
+        <details>
+          <summary>3.5 Fine Fuel Moisture Code (FFMC)</summary>
+          <p><strong>Full Name:</strong> Fine Fuel Moisture Code</p>
+          <p><strong>Unit:</strong> Dimensionless index</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            FFMC represents the moisture content of litter and other fine fuels
+            in the forest layer.
+          </p>
+          <p>These fuels include:</p>
+          <p>- Dry leaves<br />- Small twigs<br />- Fine dead vegetation</p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher FFMC generally indicates drier fine fuels.<br />- Dry fine
+            fuels ignite more easily.<br />- FFMC is associated with the ease of
+            ignition<br />and initial fire spread.
+          </p>
+          <p>
+            <strong>Interpretation:</strong> Higher FFMC values generally
+            indicate more favourable conditions for ignition.
+          </p>
+        </details>
+        <details>
+          <summary>3.6 Duff Moisture Code (DMC)</summary>
+          <p><strong>Full Name:</strong> Duff Moisture Code</p>
+          <p><strong>Unit:</strong> Dimensionless index</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            DMC represents the average moisture content of loosely compacted
+            organic material beneath the forest surface.
+          </p>
+          <p>
+            This layer includes partially decomposed organic material and duff.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher DMC indicates drier organic material.<br />- Dry duff can
+            contribute to sustained combustion.<br />- DMC represents
+            medium-term drying conditions<br />in forest fuels.
+          </p>
+          <p>
+            <strong>Interpretation:</strong> Higher DMC values generally
+            indicate drier conditions in the duff layer.
+          </p>
+        </details>
+        <details>
+          <summary>3.7 Drought Code (DC)</summary>
+          <p><strong>Full Name:</strong> Drought Code</p>
+          <p><strong>Unit:</strong> Dimensionless index</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            DC represents the moisture content of deep, compact organic layers
+            in the forest.
+          </p>
+          <p>It provides an indication of long-term drying conditions.</p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher DC indicates drier deep organic layers.<br />- It is
+            associated with prolonged drying.<br />- Dry deep organic material
+            can support<br />persistent burning.
+          </p>
+          <p>
+            <strong>Interpretation:</strong> Higher DC values generally indicate
+            more severe long-term drying conditions.
+          </p>
+        </details>
+        <details>
+          <summary>3.8 Initial Spread Index (ISI)</summary>
+          <p><strong>Full Name:</strong> Initial Spread Index</p>
+          <p><strong>Unit:</strong> Dimensionless index</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            ISI represents the potential rate of fire spread based on wind speed
+            and fine fuel moisture conditions.
+          </p>
+          <p>It combines information from wind and FFMC.</p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher wind speed can increase ISI.<br />- Drier fine fuels can
+            increase ISI.<br />- Higher ISI generally indicates greater
+            potential<br />for rapid fire spread.
+          </p>
+          <p>
+            <strong>Interpretation:</strong> Higher ISI values indicate greater
+            potential initial fire spread.
+          </p>
+        </details>
+        <details>
+          <summary>3.9 Buildup Index (BUI)</summary>
+          <p><strong>Full Name:</strong> Buildup Index</p>
+          <p><strong>Unit:</strong> Dimensionless index</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            BUI represents the amount of fuel available for combustion based on
+            the moisture conditions represented by DMC and DC.
+          </p>
+          <p><strong>Effect on Forest Fires:</strong></p>
+          <p>
+            - Higher BUI generally indicates drier deeper fuel layers.<br />- It
+            represents the potential contribution of<br />accumulated forest
+            fuels to fire intensity.<br />- It is used together with ISI in
+            calculating FWI.
+          </p>
+          <p>
+            <strong>Interpretation:</strong> Higher BUI values generally
+            indicate greater potential fuel availability for combustion.
+          </p>
+        </details>
+        <details>
+          <summary>3.10 Classes</summary>
+          <p><strong>Full Name:</strong> Fire Classification</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Classes represents the fire classification associated with the
+            observations in the dataset.
+          </p>
+          <p>
+            It is a categorical feature, rather than a physical meteorological
+            measurement.
+          </p>
+          <p>
+            In the original dataset, this feature distinguishes observations
+            associated with fire and not-fire conditions.
+          </p>
+          <p><strong>Machine Learning Usage:</strong></p>
+          <p>
+            The categorical values must be converted into numerical values
+            before being used in a regression model.
+          </p>
+          <p>
+            <strong>Important:</strong> The numerical encoding must match the
+            encoding applied during model training.
+          </p>
+        </details>
+        <details>
+          <summary>3.11 Region</summary>
+          <p><strong>Full Name:</strong> Geographical Region</p>
+          <p><strong>Description:</strong></p>
+          <p>
+            Region identifies the geographical location associated with the
+            observation.
+          </p>
+          <p>
+            The Algeria Forest Fire Dataset includes observations from two
+            regions:
+          </p>
+          <p>- Bejaia<br />- Sidi-Bel Abbes</p>
+          <p><strong>Machine Learning Usage:</strong></p>
+          <p>
+            Region is a categorical variable and must be encoded numerically
+            before model training.
+          </p>
+          <p>
+            <strong>Important:</strong> Use the same region encoding during
+            prediction as was used during training.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>4. How FWI Components Work Together</h2>
+        <p>
+          The Fire Weather Index System uses different components to represent
+          fuel moisture and potential fire behaviour.
+        </p>
+        <p>The main relationships are:</p>
+        <p><strong>Fuel Moisture Codes:</strong></p>
+        <p>
+          - FFMC – Fine fuel moisture.<br />- DMC – Medium-depth organic layer
+          moisture.<br />- DC – Deep organic layer moisture.
+        </p>
+        <p><strong>Fire Behaviour Indices:</strong></p>
+        <p>
+          - ISI – Initial potential rate of fire spread.<br />- BUI – Available
+          fuel buildup indicator.<br />- FWI – Overall potential fire intensity
+          indicator.
+        </p>
+        <p>
+          The FWI calculation uses ISI and BUI. These components are derived
+          through the Fire Weather Index System.
+        </p>
+        <p>
+          The Machine Learning model in this project learns the relationship
+          between the selected dataset features and the target FWI from
+          historical observations.
+        </p>
+      </section>
+      <section>
+        <h2>5. Important Information for Users</h2>
+        <aside>
+          <p>
+            - FWI is an indicator of potential fire behaviour,<br />not a direct
+            probability of fire occurrence.<br />- Predictions depend on the
+            quality of the training dataset.<br />- The model provides estimates
+            and may not represent<br />actual local fire conditions.<br />-
+            Historical relationships learned from Algeria data<br />may not
+            generalize to other geographical regions.<br />- Machine Learning
+            predictions should not replace<br />official fire danger
+            assessments.
+          </p>
+        </aside>
+      </section>
+    </main>
+    <footer>
+      FireWatch AI · Machine Learning Based FWI Estimation<br />Python ·
+      Scikit-learn · Flask
+    </footer>
+  </body>
+</html>
