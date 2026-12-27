@@ -1,124 +1,211 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FireWatch AI | FWI Prediction</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-</head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
-
+  <body>
     <nav>
-        <div class="logo">🔥 FireWatch <span>AI</span></div>
-        <div class="nav-text">ML Prediction System</div>
+      <div class="logo">🔥 FireWatch <span>AI</span></div>
+      <div class="nav-text">ML Prediction System</div>
     </nav>
 
     <main class="container">
+      <header>
+        <span class="tag">AI-POWERED PREDICTION</span>
 
-        <header>
-            <span class="tag">AI-POWERED PREDICTION</span>
+        <h1>Forest Fire <span>Prediction</span></h1>
 
-            <h1>Forest Fire <span>Prediction</span></h1>
+        <p>Predict the Fire Weather Index using machine learning.</p>
+      </header>
 
-            <p>Predict the Fire Weather Index using machine learning.</p>
-        </header>
+      <div class="card">
+        <h3>Environmental Parameters</h3>
+        <p class="description">Enter the required environmental data.</p>
 
-        <div class="card">
+        <form action="{{ url_for('predict') }}" method="post">
+          <div class="input-group">
+            <label>Temperature (°C)</label>
+            <input
+              type="number"
+              step="any"
+              name="Temperature"
+              placeholder="Enter temperature"
+              required
+            />
+          </div>
 
-            <h3>Environmental Parameters</h3>
-            <p class="description">Enter the required environmental data.</p>
+          <div class="input-group">
+            <label>Relative Humidity (%)</label>
+            <input
+              type="number"
+              step="any"
+              name="RH"
+              placeholder="Enter humidity"
+              required
+            />
+          </div>
 
-            <form action="{{ url_for('predict') }}" method="post">
+          <div class="input-group">
+            <label>Wind Speed (km/h)</label>
+            <input
+              type="number"
+              step="any"
+              name="Ws"
+              placeholder="Enter wind speed"
+              required
+            />
+          </div>
 
-                <div class="input-group">
-                    <label>Temperature (°C)</label>
-                    <input type="number" step="any"
-                           name="Temperature" placeholder="Enter temperature" required>
-                </div>
+          <div class="input-group">
+            <label>Rainfall (mm)</label>
+            <input
+              type="number"
+              step="any"
+              name="Rain"
+              placeholder="Enter rainfall"
+              required
+            />
+          </div>
 
-                <div class="input-group">
-                    <label>Relative Humidity (%)</label>
-                    <input type="number" step="any"
-                           name="RH" placeholder="Enter humidity" required>
-                </div>
+          <div class="input-group">
+            <label>Fine Fuel Moisture Code (FFMC)</label>
+            <input
+              type="number"
+              step="any"
+              name="FFMC"
+              placeholder="Enter FFMC"
+              required
+            />
+          </div>
 
-                <div class="input-group">
-                    <label>Wind Speed (km/h)</label>
-                    <input type="number" step="any"
-                           name="Ws" placeholder="Enter wind speed" required>
-                </div>
+          <div class="input-group">
+            <label>Duff Moisture Code (DMC)</label>
+            <input
+              type="number"
+              step="any"
+              name="DMC"
+              placeholder="Enter DMC"
+              required
+            />
+          </div>
 
-                <div class="input-group">
-                    <label>Rainfall (mm)</label>
-                    <input type="number" step="any"
-                           name="Rain" placeholder="Enter rainfall" required>
-                </div>
+          <div class="input-group">
+            <label>Initial Spread Index (ISI)</label>
+            <input
+              type="number"
+              step="any"
+              name="ISI"
+              placeholder="Enter ISI"
+              required
+            />
+          </div>
 
-                <div class="input-group">
-                    <label>Fine Fuel Moisture Code (FFMC)</label>
-                    <input type="number" step="any"
-                           name="FFMC" placeholder="Enter FFMC" required>
-                </div>
+          <div class="input-group">
+            <label>Classes</label>
 
-                <div class="input-group">
-                    <label>Duff Moisture Code (DMC)</label>
-                    <input type="number" step="any"
-                           name="DMC" placeholder="Enter DMC" required>
-                </div>
+            <select name="Classes" required>
+              <option value="" disabled selected>Select class</option>
+              <option value="0">Fire</option>
+              <option value="1">Not Fire</option>
+            </select>
+          </div>
 
-                <div class="input-group">
-                    <label>Initial Spread Index (ISI)</label>
-                    <input type="number" step="any"
-                           name="ISI" placeholder="Enter ISI" required>
-                </div>
+          <div class="input-group full-width">
+            <label>Region</label>
 
-                <div class="input-group">
-                    <label>Classes</label>
-                    <select name="Classes" required>
-                        <option value="" disabled selected>Select class</option>
-                        <option value="0">Class 0</option>
-                        <option value="1">Class 1</option>
-                    </select>
-                </div>
+            <select name="Region" required>
+              <option value="" disabled selected>Select region</option>
+              <option value="0">Northeast of Algeria</option>
+              <option value="1">Sidi Bel-Abbes</option>
+            </select>
+          </div>
 
-                <div class="input-group full-width">
-                    <label>Region</label>
-                    <select name="Region" required>
-                        <option value="" disabled selected>Select region</option>
-                        <option value="0">Region 0</option>
-                        <option value="1">Region 1</option>
-                    </select>
-                </div>
+          <button type="submit">Predict Fire Weather Index →</button>
+        </form>
+      </div>
 
-                <button type="submit">
-                    Predict Fire Weather Index →
-                </button>
+      {% if data is defined and data is not none %}
 
-            </form>
+      <div class="result-card">
+        <p>Predicted Fire Weather Index</p>
+
+        <h2>{{ "%.2f"|format(data.FWI) }}</h2>
+
+        <span>Machine Learning Prediction</span>
+
+        <div class="result-divider"></div>
+
+        <h3>Environmental Data Summary</h3>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <label>Temperature</label>
+            <strong>{{ data.Temperature }} °C</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Relative Humidity</label>
+            <strong>{{ data.RH }}%</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Wind Speed</label>
+            <strong>{{ data.Ws }} km/h</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Rainfall</label>
+            <strong>{{ data.Rain }} mm</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Fine Fuel Moisture Code</label>
+            <strong>{{ data.FFMC }}</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Duff Moisture Code</label>
+            <strong>{{ data.DMC }}</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Initial Spread Index</label>
+            <strong>{{ data.ISI }}</strong>
+          </div>
+
+          <div class="result-item">
+            <label>Fire Class (Input)</label>
+
+            <strong
+              class="{{ 'fire' if data.Classes == 'Fire' else 'no-fire' }}"
+            >
+              {{ data.Classes }}
+            </strong>
+          </div>
+
+          <div class="result-item full-width">
+            <label>Region</label>
+            <strong>{{ data.Region }}</strong>
+          </div>
         </div>
+      </div>
 
-        {% if result is defined and result is not none %}
-        <div class="result-card">
-            <p>Predicted Fire Weather Index</p>
+      {% endif %}
 
-            <h2>{{ "%.2f"|format(result) }}</h2>
-
-            <span>Machine Learning Prediction</span>
-        </div>
-        {% endif %}
-
-        <footer>
-            Powered by Machine Learning &bull; FireWatch AI
-        </footer>
-
+      <footer>Powered by Machine Learning &bull; FireWatch AI</footer>
     </main>
-
-</body>
+  </body>
 </html>
