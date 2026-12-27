@@ -1,44 +1,124 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>FireWatch AI | FWI Prediction</title>
+
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 </head>
+
 <body>
 
-    <h1>FWI Prediction</h1>
+    <nav>
+        <div class="logo">🔥 FireWatch <span>AI</span></div>
+        <div class="nav-text">ML Prediction System</div>
+    </nav>
 
-<!-- Main Input For Receiving Query to our ML -->
-<form action="{{ url_for('predict') }}" method="post">
+    <main class="container">
 
-    <input type="text" name="Temperature" placeholder="Temperature" required="required" /><br>
+        <header>
+            <span class="tag">AI-POWERED PREDICTION</span>
 
-    <input type="text" name="RH" placeholder="RH" required="required" /><br>
+            <h1>Forest Fire <span>Prediction</span></h1>
 
-    <input type="text" name="Ws" placeholder="Ws" required="required" /><br>
+            <p>Predict the Fire Weather Index using machine learning.</p>
+        </header>
 
-    <input type="text" name="Rain" placeholder="Rain" required="required" /><br>
+        <div class="card">
 
-    <input type="text" name="FFMC" placeholder="FFMC" required="required" /><br>
+            <h3>Environmental Parameters</h3>
+            <p class="description">Enter the required environmental data.</p>
 
-    <input type="text" name="DMC" placeholder="DMC" required="required" /><br>
+            <form action="{{ url_for('predict') }}" method="post">
 
-    <input type="text" name="ISI" placeholder="ISI" required="required" /><br>
+                <div class="input-group">
+                    <label>Temperature (°C)</label>
+                    <input type="number" step="any"
+                           name="Temperature" placeholder="Enter temperature" required>
+                </div>
 
-    <input type="text" name="Classes" placeholder="Classes" required="required" /><br>
+                <div class="input-group">
+                    <label>Relative Humidity (%)</label>
+                    <input type="number" step="any"
+                           name="RH" placeholder="Enter humidity" required>
+                </div>
 
-    <input type="text" name="Region" placeholder="Region" required="required" /><br>
+                <div class="input-group">
+                    <label>Wind Speed (km/h)</label>
+                    <input type="number" step="any"
+                           name="Ws" placeholder="Enter wind speed" required>
+                </div>
 
-    <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+                <div class="input-group">
+                    <label>Rainfall (mm)</label>
+                    <input type="number" step="any"
+                           name="Rain" placeholder="Enter rainfall" required>
+                </div>
 
-</form>
+                <div class="input-group">
+                    <label>Fine Fuel Moisture Code (FFMC)</label>
+                    <input type="number" step="any"
+                           name="FFMC" placeholder="Enter FFMC" required>
+                </div>
 
-<h2>
-    THE FWI prediction is {{result}}
-</h2>
-    
+                <div class="input-group">
+                    <label>Duff Moisture Code (DMC)</label>
+                    <input type="number" step="any"
+                           name="DMC" placeholder="Enter DMC" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Initial Spread Index (ISI)</label>
+                    <input type="number" step="any"
+                           name="ISI" placeholder="Enter ISI" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Classes</label>
+                    <select name="Classes" required>
+                        <option value="" disabled selected>Select class</option>
+                        <option value="0">Class 0</option>
+                        <option value="1">Class 1</option>
+                    </select>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Region</label>
+                    <select name="Region" required>
+                        <option value="" disabled selected>Select region</option>
+                        <option value="0">Region 0</option>
+                        <option value="1">Region 1</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Predict Fire Weather Index →
+                </button>
+
+            </form>
+        </div>
+
+        {% if result is defined and result is not none %}
+        <div class="result-card">
+            <p>Predicted Fire Weather Index</p>
+
+            <h2>{{ "%.2f"|format(result) }}</h2>
+
+            <span>Machine Learning Prediction</span>
+        </div>
+        {% endif %}
+
+        <footer>
+            Powered by Machine Learning &bull; FireWatch AI
+        </footer>
+
+    </main>
+
 </body>
 </html>
