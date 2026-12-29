@@ -5,6 +5,9 @@
 ![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Ridge%20Regression-blue?style=for-the-badge)
 
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Website-2ea44f?style=for-the-badge&logo=amazonaws)](http://algeriaforestfire-env.eba-2kc5qpm5.ap-south-1.elasticbeanstalk.com/)
+
 ## Overview
 
 FireWatch AI is an end-to-end machine learning web application that predicts the **Fire Weather Index (FWI)** using weather conditions and forest fire-related parameters from the Algerian Forest Fires dataset.
